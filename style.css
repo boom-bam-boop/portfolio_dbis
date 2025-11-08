@@ -1,0 +1,279 @@
+/* ==== GLOBAL ==== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background: linear-gradient(135deg, #f0f4ff, #e0f7fa);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* ==== HEADER ==== */
+header {
+  position: fixed;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
+  z-index: 1000;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 0;
+}
+
+nav h1 {
+  font-weight: 700;
+  font-size: 1.6rem;
+  background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+nav ul a {
+  text-decoration: none;
+  color: #444;
+  font-weight: 600;
+  transition: color .3s;
+}
+
+nav ul a:hover {
+  color: #ff6b6b;
+}
+
+/* ==== HERO ==== */
+#hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+#hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,30 L100,100 L0,100 Z" fill="rgba(255,255,255,.07)"/></svg>') repeat-x;
+  animation: wave 20s linear infinite;
+}
+
+@keyframes wave {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.hero-content h2 {
+  font-size: 3.2rem;
+  margin-bottom: .5rem;
+}
+
+.hero-content p {
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+  opacity: .9;
+}
+
+.btn {
+  display: inline-block;
+  padding: .8rem 1.8rem;
+  background: #ff6b6b;
+  color: #fff;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform .3s, background .3s;
+}
+
+.btn:hover {
+  background: #ff4757;
+  transform: scale(1.05);
+}
+
+/* ==== SECTION COMMON ==== */
+section {
+  padding: 90px 0;
+}
+
+h2 {
+  font-size: 2.4rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  background: linear-gradient(90deg, #4ecdc4, #45b7d1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+p {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+}
+
+/* ==== SKILLS ==== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  max-width: 900px;
+  margin: auto;
+}
+
+.skills-grid li {
+  background: #fff;
+  padding: 1.2rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, .07);
+  transition: transform .3s, box-shadow .3s;
+}
+
+.skills-grid li:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .12);
+}
+
+.skills-grid i {
+  font-size: 1.8rem;
+  margin-bottom: .5rem;
+  color: #667eea;
+}
+
+/* ==== EXPERIENCE ==== */
+.exp-item {
+  background: #fff;
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, .07);
+}
+
+.exp-item h3 {
+  font-size: 1.5rem;
+  color: #ff6b6b;
+}
+
+.exp-item span {
+  display: block;
+  font-size: .95rem;
+  color: #777;
+  margin-bottom: .5rem;
+}
+
+/* ==== HOBBIES ==== */
+.hobby-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.8rem;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.hobby-card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, .07);
+  transition: transform .3s;
+}
+
+.hobby-card:hover {
+  transform: scale(1.04);
+}
+
+.hobby-card i {
+  font-size: 2.2rem;
+  margin-bottom: .6rem;
+  color: #4ecdc4;
+}
+
+.hobby-card h4 {
+  margin-bottom: .4rem;
+  color: #333;
+}
+
+/* ==== CONTACT ==== */
+#contact p {
+  margin: 1rem auto;
+}
+
+#contact i {
+  margin-right: .6rem;
+  color: #667eea;
+}
+
+.social-icons {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.social-icons a {
+  margin: 0 .8rem;
+  font-size: 1.6rem;
+  color: #555;
+  transition: color .3s;
+}
+
+.social-icons a:hover {
+  color: #ff6b6b;
+}
+
+/* ==== FOOTER ==== */
+footer {
+  background: #333;
+  color: #eee;
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+footer i {
+  color: #ff6b6b;
+}
+
+/* ==== ANIMATIONS ==== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .7s ease-out, transform .7s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
